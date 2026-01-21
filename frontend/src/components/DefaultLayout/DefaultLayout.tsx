@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { SidebarProvider } from "../ui/sidebar";
-import { AppSidebar } from "../app-sidebar";
+import { AppSidebar } from "../SideBar/app-sidebar";
 
 type Props = {
   children: ReactNode;

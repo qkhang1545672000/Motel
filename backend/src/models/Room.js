@@ -18,16 +18,12 @@ const roomSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ["empty", "occupied", "late"],
+      enum: ["empty", "occupied", "late", "maintenance"],
       default: "empty",
     },
     note: {
       type: String,
       trim: true,
-    },
-    isActive: {
-      type: Boolean,
-      default: true,
     },
   },
   {

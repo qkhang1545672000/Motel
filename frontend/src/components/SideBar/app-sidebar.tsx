@@ -1,10 +1,10 @@
 import * as React from "react";
 import { BookOpen, Bot, Command, Frame, PieChart, Settings2, Heart } from "lucide-react";
 
-import { NavMain } from "@/components/nav-main";
-import { NavProjects } from "@/components/nav-projects";
-import { NavSecondary } from "@/components/nav-secondary";
-import { NavUser } from "@/components/nav-user";
+import { NavMain } from "@/components/SideBar/nav-main";
+import { NavProjects } from "@/components/SideBar/nav-projects";
+import { NavSecondary } from "@/components/SideBar/nav-secondary";
+import { NavUser } from "@/components/SideBar/nav-user";
 import {
   Sidebar,
   SidebarContent,

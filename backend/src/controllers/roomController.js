@@ -40,11 +40,11 @@ export const deleteRoom = async (req, res) => {
 export const UpdateRoom = async (req, res) => {
   try {
     const { id } = req.params;
-    const { roomCode, floor, price, status, note, isActive } = req.body;
+    const { roomCode, floor, price, status, note } = req.body;
 
     const roomUpdate = await Room.findByIdAndUpdate(
       id,
-      { roomCode, floor, price, status, note, isActive },
+      { roomCode, floor, price, status, note },
       { new: true },
     );
     if (!roomUpdate) {
