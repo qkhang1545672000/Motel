@@ -1,11 +1,28 @@
 import { Button } from "../ui/button";
 
-const FilerRoom = () => {
+interface Props {
+  filter: string;
+  setFilter: React.Dispatch<React.SetStateAction<string>>;
+}
+
+const FilerRoom = ({ filter, setFilter }: Props) => {
   return (
     <div className="mb-[10px] flex gap-4 ">
-      <Button className="bg-[#f9f9fb] text-black  shadow-2xl border">Phòng trống</Button>
-      <Button className="bg-[#f9f9fb] text-black shadow-2xl">Đang thuê</Button>
-      <Button className="bg-[#f9f9fb] text-black shadow-2xl">Trễ tiền</Button>
+      <Button
+        variant={filter === "empty" ? "gradient" : "ghost"}
+        onClick={() => setFilter("empty")}>
+        Phòng trống
+      </Button>
+      <Button
+        variant={filter === "occupied" ? "gradient" : "ghost"}
+        onClick={() => setFilter("occupied")}>
+        Đang thuê
+      </Button>
+      <Button
+        variant={filter === "late" ? "gradient" : "ghost"}
+        onClick={() => setFilter("late")}>
+        Trễ tiền
+      </Button>
     </div>
   );
 };

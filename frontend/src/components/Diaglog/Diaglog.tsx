@@ -53,7 +53,7 @@ const Dialogs = ({ children }: DialogProps) => {
   });
   const onSubmit = async (data: SignUpFormValues) => {
     const { code, floor, status, note, price } = data;
-
+    console.log(status);
     // giả lập call API
     await addRoom(code, floor, price, status, note ?? "Không có ghi chú");
 

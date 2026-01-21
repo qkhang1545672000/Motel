@@ -2,8 +2,8 @@ import Room from "../models/Room.js";
 
 export const createRoom = async (req, res) => {
   try {
-    const { roomCode, floor, price, note, isActive } = req.body;
-    const room = new Room({ roomCode, floor, price, note, isActive });
+    const { roomCode, floor, status, price, note, isActive } = req.body;
+    const room = new Room({ roomCode, floor, status, price, note, isActive });
     const newRoom = await room.save();
 
     res.status(201).json(newRoom);
@@ -15,11 +15,51 @@ export const createRoom = async (req, res) => {
 
 export const getRoom = async (req, res) => {
   try {
-    const room = await Room.find();
+    const result = await Room.aggregate([
+      {
+        $facet: {
+          // ===== DANH SÁCH =====
+          all: [{ $sort: { createdAt: -1 } }],
 
-    res.status(201).json(room);
+          empty: [{ $match: { status: "empty" } }],
+          occupied: [{ $match: { status: "occupied" } }],
+          late: [{ $match: { status: "late" } }],
+          maintenance: [{ $match: { status: "maintenance" } }],
+
+          // ===== COUNT =====
+          countAll: [{ $count: "total" }],
+
+          countEmpty: [{ $match: { status: "empty" } }, { $count: "total" }],
+
+          countOccupied: [{ $match: { status: "occupied" } }, { $count: "total" }],
+
+          countLate: [{ $match: { status: "late" } }, { $count: "total" }],
+
+          countMaintenance: [{ $match: { status: "maintenance" } }, { $count: "total" }],
+        },
+      },
+    ]);
+
+    const data = result[0];
+
+    res.status(200).json({
+      rooms: {
+        all: data.all,
+        empty: data.empty,
+        occupied: data.occupied,
+        late: data.late,
+        maintenance: data.maintenance,
+      },
+      count: {
+        all: data.countAll?.[0]?.total || 0,
+        empty: data.countEmpty?.[0]?.total || 0,
+        occupied: data.countOccupied?.[0]?.total || 0,
+        late: data.countLate?.[0]?.total || 0,
+        maintenance: data.countMaintenance?.[0]?.total || 0,
+      },
+    });
   } catch (error) {
-    console.error("lỗi khi gọi createTask", error);
+    console.error("Lỗi khi lấy phòng", error);
     res.status(500).json({ message: "Lỗi hệ thống" });
   }
 };
