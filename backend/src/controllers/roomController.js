@@ -1,5 +1,5 @@
 import Room from "../models/Room.js";
-
+import Tenant from "../models/Tenant.js";
 export const createRoom = async (req, res) => {
   try {
     const { roomCode, floor, status, price, note, isActive } = req.body;
@@ -82,17 +82,39 @@ export const UpdateRoom = async (req, res) => {
     const { id } = req.params;
     const { roomCode, floor, price, status, note } = req.body;
 
-    const roomUpdate = await Room.findByIdAndUpdate(
-      id,
-      { roomCode, floor, price, status, note },
-      { new: true },
-    );
-    if (!roomUpdate) {
-      return res.status(404).json({ message: "Không cập nhật được" });
+    // 1️⃣ Kiểm tra phòng tồn tại
+    const room = await Room.findById(id);
+    if (!room) {
+      return res.status(404).json({ message: "Phòng không tồn tại" });
     }
-    res.status(201).json(roomUpdate);
+
+    // 2️⃣ Đếm số tenant trong phòng
+    const tenantCount = await Tenant.countDocuments({ room: id });
+    const hasTenant = tenantCount > 0;
+
+    // 3️⃣ Kiểm tra nghiệp vụ
+    // TH2: Có người → không cho set trống
+    if (status === "empty" && hasTenant) {
+      return res.status(400).json({
+        message: "Phòng đang có người thuê, không thể cập nhật trạng thái trống",
+      });
+    }
+
+    // 4️⃣ Update
+    room.roomCode = roomCode ?? room.roomCode;
+    room.floor = floor ?? room.floor;
+    room.price = price ?? room.price;
+    room.status = status ?? room.status;
+    room.note = note ?? room.note;
+
+    await room.save();
+
+    res.status(200).json({
+      message: "Cập nhật phòng thành công",
+      data: room,
+    });
   } catch (error) {
-    console.error("lỗi khi gọi UpdateRoom", error);
-    res.status(500).json({ message: "Lỗi hệ thống" });
+    console.error("Lỗi UpdateRoom:", error);
+    res.status(500).json({ message: "Lỗi hệ thống UpdateRoom" });
   }
 };

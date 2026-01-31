@@ -2,11 +2,10 @@ import { Input } from "@/components/ui/input";
 import { Button } from "../ui/button";
 import Dialogs from "../Diaglog/Diaglog";
 
-type Props = {
-  show: boolean;
-  setShow: React.Dispatch<React.SetStateAction<boolean>>;
-};
-const Header = ({ show, setShow }: Props) => {
+interface Props {
+  wrapper: React.ReactNode;
+}
+const Header = ({ wrapper }: Props) => {
   return (
     <div className="grid grid-cols-12 gap-4 pb-[20px]">
       <div className="col-span-5">
@@ -14,7 +13,7 @@ const Header = ({ show, setShow }: Props) => {
       </div>
 
       <div className="col-span-7 flex gap-2">
-        <Dialogs>Thêm phòng</Dialogs>
+        {wrapper}
         <Button>Thêm khách</Button>
       </div>
     </div>

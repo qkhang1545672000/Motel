@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Check, ChevronsUpDown } from "lucide-react";
-
+import { Sex } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,13 +14,13 @@ import {
 } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
-type Option = {
+type OptionItem = {
   label: string;
   value: string;
 };
 
 type ComboboxProps = {
-  options: Option[];
+  options: OptionItem[];
   value?: string;
   onChange: (value: string) => void;
   placeholder?: string;
@@ -54,7 +54,7 @@ export function Combobox({
           <CommandInput placeholder="Tìm..." />
           <CommandEmpty>Không tìm thấy</CommandEmpty>
 
-          <CommandGroup>
+          <CommandGroup className="max-h-60 overflow-y-auto">
             {options.map((item) => (
               <CommandItem
                 key={item.value}

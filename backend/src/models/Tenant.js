@@ -7,6 +7,12 @@ const tenantSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+
+    sex: {
+      type: String,
+      enum: ["male", "female"],
+      default: "male",
+    },
     password: {
       type: String,
       required: true,

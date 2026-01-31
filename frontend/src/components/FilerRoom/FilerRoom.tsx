@@ -9,6 +9,11 @@ const FilerRoom = ({ filter, setFilter }: Props) => {
   return (
     <div className="mb-[10px] flex gap-4 ">
       <Button
+        variant={filter === "all" ? "gradient" : "ghost"}
+        onClick={() => setFilter("all")}>
+        Tất cả
+      </Button>
+      <Button
         variant={filter === "empty" ? "gradient" : "ghost"}
         onClick={() => setFilter("empty")}>
         Phòng trống

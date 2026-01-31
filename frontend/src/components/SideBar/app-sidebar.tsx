@@ -1,6 +1,6 @@
 import * as React from "react";
-import { BookOpen, Bot, Command, Frame, PieChart, Settings2, Heart } from "lucide-react";
-
+import { data } from "@/lib/data.ts";
+import { Command } from "lucide-react";
 import { NavMain } from "@/components/SideBar/nav-main";
 import { NavProjects } from "@/components/SideBar/nav-projects";
 import { NavSecondary } from "@/components/SideBar/nav-secondary";
@@ -15,127 +15,9 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-const data = {
-  user: {
-    name: "shadcn",
-    email: "m@example.com",
-    avatar: "/avatars/shadcn.jpg",
-  },
-  navMain: [
-    {
-      title: "Dashboard",
-      url: "#",
-      icon: Heart,
-      isActive: true,
-      items: [
-        // {
-        //   title: "History",
-        //   url: "#",
-        // },
-        // {
-        //   title: "Starred",
-        //   url: "#",
-        // },
-        // {
-        //   title: "Settings",
-        //   url: "#",
-        // },
-      ],
-    },
-    {
-      title: "Danh sách phòng",
-      url: "#",
-      icon: Bot,
-      items: [
-        // {
-        //   title: "Genesis",
-        //   url: "#",
-        // },
-        // {
-        //   title: "Explorer",
-        //   url: "#",
-        // },
-        // {
-        //   title: "Quantum",
-        //   url: "#",
-        // },
-      ],
-    },
-    {
-      title: "Khách thuê",
-      url: "#",
-      icon: BookOpen,
-      items: [
-        // {
-        //   title: "Introduction",
-        //   url: "#",
-        // },
-        // {
-        //   title: "Get Started",
-        //   url: "#",
-        // },
-        // {
-        //   title: "Tutorials",
-        //   url: "#",
-        // },
-        // {
-        //   title: "Changelog",
-        //   url: "#",
-        // },
-      ],
-    },
-    {
-      title: "Hóa đơn / Trữ tiền",
-      url: "#",
-      icon: Settings2,
-      items: [],
-    },
-    {
-      title: "Điện - Nước",
-      url: "#",
-      icon: Settings2,
-      items: [],
-    },
-    {
-      title: "Sự cố / Bảo trì",
-      url: "#",
-      icon: Settings2,
-      items: [],
-    },
-    {
-      title: "Hợp đồng",
-      url: "#",
-      icon: Settings2,
-      items: [],
-    },
-  ],
-  navSecondary: [
-    // {
-    //   title: "Support",
-    //   url: "#",
-    //   icon: LifeBuoy,
-    // },
-    // {
-    //   title: "Feedback",
-    //   url: "#",
-    //   icon: Send,
-    // },
-  ],
-  projects: [
-    {
-      name: "Cài đặt",
-      url: "#",
-      icon: Frame,
-    },
-    {
-      name: "Đăng xuất",
-      url: "#",
-      icon: PieChart,
-    },
-  ],
-};
-
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const [position, setPosition] = React.useState("overview");
+
   return (
     <Sidebar variant="inset" {...props}>
       <SidebarHeader>
@@ -156,7 +38,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
+        <NavMain postion={position} setPosition={setPosition} items={data.navMain} />
         <NavProjects projects={data.projects} />
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
